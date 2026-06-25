@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐾 PetShop Alegria - Banho & Tosa</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffe6f0 0%, #fff0e6 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes flutuar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes piscar {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes aparecer {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes chuvinha {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(120px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .animado {
+            animation: aparecer 0.8s ease-out;
+        }
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 35px 50px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        /* ===== RECEPÇÃO ===== */
+        .recepcao {
+            text-align: center;
+            padding: 20px 10px 30px;
+            background: radial-gradient(circle at 10% 30%, #fce4ec, #fff3e0);
+            border-radius: 80px 80px 40px 40px;
+            margin-bottom: 40px;
+            border: 3px dashed #ffab91;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recepcao h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #6d4c41;
+            text-shadow: 0 4px 0 #ffccbc, 0 8px 12px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+
+        .recepcao h1 span {
+            display: inline-block;
+            animation: piscar 2s infinite;
+        }
+
+        .recepcao p {
+            font-size: 1.4rem;
+            color: #4e342e;
+            background: rgba(255, 224, 178, 0.7);
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 60px;
+            margin-top: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffb74d;
+        }
+
+        .patinhas {
+            font-size: 2.8rem;
+            letter-spacing: 12px;
+            margin-top: 8px;
+        }
+
+        /* ===== CONFETTI (chuva de corações) ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            top: -30px;
+            font-size: 1.6rem;
+            animation: chuvinha linear infinite;
+            opacity: 0.7;
+        }
+
+        /* ===== CARDS DOS PLANOS ===== */
+        .planos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            flex: 1 1 260px;
+            max-width: 340px;
+            background: white;
+            border-radius: 50px 50px 30px 30px;
+            padding: 30px 20px 35px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            transition: 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 24px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .card-barato {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-color: #64b5f6;
+        }
+
+        .card-premium {
+            background: linear-gradient(135deg, #fff9c4, #ffecb3);
+            border-color: #ffb300;
+        }
+
+        .card-busca {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-color: #ab47bc;
+        }
+
+        .card-aluguel {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-color: #66bb6a;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .card .preco {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .card .preco span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #555;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 18px 0;
+            text-align: left;
+        }
+
+        .card ul li {
+            padding: 6px 0;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+        }
+
+        .card ul li::before {
+            content: "🐾 ";
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s;
+            color: white;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+            margin-top: 12px;
+            background: #ff8a65;
+        }
+
+        .btn:hover {
+            transform: scale(1.06);
+            filter: brightness(1.08);
+        }
+
+        .btn-barato {
+            background: #1e88e5;
+        }
+
+        .btn-premium {
+            background: #f9a825;
+        }
+
+        .btn-busca {
+            background: #8e24aa;
+        }
+
+        .btn-aluguel {
+            background: #43a047;
+        }
+
+        /* ===== SISTEMA DE AGENDAMENTO ===== */
+        .agendamento {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            border-radius: 60px;
+            padding: 30px 30px 40px;
+            border: 3px solid #ffab91;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .agendamento h2 {
+            font-size: 2.2rem;
+            color: #4e342e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .form-group {
+            flex: 1 1 200px;
+            min-width: 180px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #3e2723;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 40px;
+            border: 2px solid #ffb74d;
+            background: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #e65100;
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.25);
+        }
+
+        .form-group input[type="date"] {
+            color: #333;
+        }
+
+        .btn-agendar {
+            background: #ff6f00;
+            padding: 14px 44px;
+            font-size: 1.2rem;
+            margin-top: 8px;
+            border-radius: 60px;
+            border: none;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(255, 111, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-agendar:hover {
+            transform: scale(1.05);
+            background: #e65100;
+        }
+
+        /* ===== MENSAGEM DE SUCESSO ===== */
+        .mensagem {
+            margin-top: 24px;
+            padding: 16px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-align: center;
+            background: #c8e6c9;
+            color: #1b5e20;
+            border: 2px solid #66bb6a;
+            display: none;
+            animation: aparecer 0.5s;
+        }
+
+        .mensagem.mostrar {
+            display: block;
+        }
+
+        /* ===== RODAPÉ ===== */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px dashed #ffab91;
+            color: #5d4037;
+            font-size: 1.1rem;
+        }
+
+        .footer .emoji {
+            font-size: 1.6rem;
+            letter-spacing: 6px;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 700px) {
+            .container {
+                padding: 16px 12px 30px;
+            }
+            .recepcao h1 {
+                font-size: 2.2rem;
+            }
+            .card {
+                flex: 1 1 100%;
+            }
+            .form-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            .form-group {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== CONFETTI (chuva de corações) ===== -->
+    <div class="confetti-container" id="confettiBox"></div>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <div class="container">
+
+        <!-- RECEPÇÃO -->
+        <div class="recepcao animado">
+            <h1>🐶 PetShop <span>Alegria</span> 🐱</h1>
+            <div class="patinhas">🐾 🐾 🐾 🐾</div>
+            <p>✨ Recepção quentinha &amp; cheia de amor! ✨</p>
+            <div style="margin-top:10px; font-size:1.8rem;">🛁 🐕 🐩 🐈 🧴</div>
+        </div>
+
+        <!-- PLANOS -->
+        <div class="planos">
+
+            <!-- PLANO BARATO (ex-gratuito) -->
+            <div class="card card-barato animado">
+                <h2>💰 Barato</h2>
+                <div class="preco">R$ 25 <span>/ banho</span></div>
+                <ul>
+                    <li>Banho simples</li>
+                    <li>Secagem básica</li>
+                    <li>Escovação leve</li>
+                    <li>Atendimento carinhoso</li>
+                </ul>
+                <button class="btn btn-barato" onclick="agendarPlano('Barato', 25)">Quero esse!</button>
+            </div>
+
+            <!-- PREMIUM -->
+            <div class="card card-premium animado">
+                <h2>⭐ Premium</h2>
+                <div class="preco">R$ 120 <span>/ banho + tosa</span></div>
+                <ul>
+                    <li>Banho aromático</li>
+                    <li>Tosa completa (estilo)</li>
+                    <li>Hidratação profunda</li>
+                    <li>Perfume exclusivo</li>
+                    <li>Corte de unhas</li>
+                    <li>+ Brinde surpresa 🎁</li>
+                </ul>
+                <button class="btn btn-premium" onclick="agendarPlano('Premium', 120)">Quero esse!</button>
+            </div>
+
+            <!-- BUSCA NA CASA -->
+            <div class="card card-busca animado">
+                <h2>🚗 Busca &amp; Leva</h2>
+                <div class="preco">R$ 30 <span>/ trecho</span></div>
+                <ul>
+                    <li>Buscamos seu pet em casa</li>
+                    <li>Transporte confortável</li>
+                    <li>Devolvemos após banho</li>
+                    <li>Segurança e carinho</li>
+                </ul>
+                <button class="btn btn-busca" onclick="agendarBusca()">Agendar busca</button>
+            </div>
+
+            <!-- ALUGUEL DE DIA -->
+            <div class="card card-aluguel animado">
+                <h2>📅 Aluguel de Dia</h2>
+                <div class="preco">R$ 65 <span>/ dia</span></div>
+                <ul>
+                    <li>Banho + tosa no dia</li>
+                    <li>Brincadeiras supervisionadas</li>
+                    <li>Área de lazer</li>
+                    <li>Pet monitorado</li>
+                </ul>
+                <button class="btn btn-aluguel" onclick="agendarAluguel()">Alugar dia</button>
+            </div>
+        </div>
+
+        <!-- SISTEMA DE AGENDAMENTO -->
+        <div class="agendamento animado">
+            <h2>📋 Agende já o cuidado do seu pet!</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🐾 Nome do pet</label>
+                    <input type="text" id="nomePet" placeholder="Ex: Thor" />
+                </div>
+                <div class="form-group">
+                    <label>📞 Seu telefone</label>
+                    <input type="tel" id="telDono" placeholder="(11) 99999-9999" />
+                </div>
+                <div class="form-group">
+                    <label>📅 Data do banho</label>
+                    <input type="date" id="dataBanho" />
+                </div>
+                <div class="form-group">
+                    <label>🕐 Turno</label>
+                    <select id="turno">
+                        <option value="Manhã">Manhã (8h-12h)</option>
+                        <option value="Tarde">Tarde (13h-17h)</option>
+                        <option value="Noite">Noite (18h-21h)</option>
+                    </select>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top: 20px;">
+                <button class="btn-agendar" onclick="agendarCompleto()">🐕 Agendar agora!</button>
+            </div>
+            <div id="mensagemAgendamento" class="mensagem"></div>
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="footer">
+            <div class="emoji">🐶 🐱 🐰 🐹 🐦 🐢</div>
+            <p>💖 PetShop Alegria – Cuidando do seu melhor amigo com muito amor! 💖</p>
+            <p style="margin-top:6px; font-size:0.9rem; opacity:0.7;">📞 (11) 98765-4321 | Rua dos Animais, 123</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //   CONFETTI (corações e patinhas caindo)
+        // ============================================================
+        (function criaConfetti() {
+            const container = document.getElementById('confettiBox');
+            const emojis = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🐾', '🌸', '⭐', '🌈'];
+            for (let i = 0; i < 40; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
+                el.style.animationDuration = (6 + Math.random() * 10) + 's';
+                el.style.animationDelay = (Math.random() * 12) + 's';
+                el.style.opacity = 0.4 + Math.random() * 0.5;
+                container.appendChild(el);
+            }
+        })();
+
+        // ============================================================
+        //   FUNÇÕES DE AGENDAMENTO
+        // ============================================================
+
+        function mostrarMensagem(texto, corFundo = '#c8e6c9', corTexto = '#1b5e20') {
+            const msg = document.getElementById('mensagemAgendamento');
+            msg.textContent = texto;
+            msg.style.background = corFundo;
+            msg.style.color = corTexto;
+            msg.classList.add('mostrar');
+            // esconde após 7s
+            clearTimeout(window._timerMsg);
+            window._timerMsg = setTimeout(() => {
+                msg.classList.remove('mostrar');
+            }, 7000);
+        }
+
+        function agendarPlano(nome, valor) {
+            const pet = document.getElementById('nomePet').value.trim() || 'seu pet';
+            const data = document.getElementById('dataBanho').value || 'hoje';
+            const turno = document.getElementById('turno').value;
+            mostrarMensagem(
+                `🎉 Plano "${nome}" agendado para ${pet} (${data} - ${turno})! Valor: R$ ${valor}. Vamos cuidar com muito amor! 💕`,
+                '#fff9c4', '#4e342e'
+            );
+        }
+
+        function agendarBusca() {
+            const pet = document.getElementById('nomePet').value.trim() || 'seu pet';
+            const tel = document.getElementById('telDono').value.trim() || 'telefone';
+            const data = document.getElementById('dataBanho').value || 'hoje';
+            const turno = document.getElementById('turno').value;
+            mostrarMensagem(
+                `🚗 Busca agendada para ${pet} no dia ${data} (${turno}). Telefone: ${tel}. Iremos buscar com todo carinho! 🐾`,
+                '#e1bee7', '#4a148c'
+            );
+        }
+
+        function agendarAluguel() {
+            const pet = document.getElementById('nomePet').value.trim() || 'seu pet';
+            const data = document.getElementById('dataBanho').value || 'hoje';
+            const turno = document.getElementById('turno').value;
+            mostrarMensagem(
+                `📅 Dia alugado para ${pet} em ${data} (${turno}). Ele vai se divertir e sair cheiroso! 🛁✨`,
+                '#c8e6c9', '#1b5e20'
+            );
+        }
+
+        function agendarCompleto() {
+            const pet = document.getElementById('nomePet').value.trim() || 'seu pet';
+            const tel = document.getElementById('telDono').value.trim() || 'não informado';
+            const data = document.getElementById('dataBanho').value || 'hoje';
+            const turno = document.getElementById('turno').value;
+
+            if (!document.getElementById('dataBanho').value) {
+                mostrarMensagem('⚠️ Por favor, selecione uma data!', '#ffccbc', '#bf360c');
+                return;
+            }
+
+            mostrarMensagem(
+                `✅ Agendamento completo para ${pet} (${data} - ${turno})! Telefone: ${tel}. ` +
+                `Prepararemos tudo com muito amor! 🐶🐱💖`,
+                '#b3e5fc', '#0d47a1'
+            );
+        }
+
+        // ============================================================
+        //   PEQUENO TOQUE: preencher data atual como sugestão
+        // ============================================================
+        (function setDefaultDate() {
+            const hoje = new Date();
+            const dia = String(hoje.getDate()).padStart(2, '0');
+            const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+            const ano = hoje.getFullYear();
+            document.getElementById('dataBanho').value = `${ano}-${mes}-${dia}`;
+        })();
+
+        // ============================================================
+        //   ANIMAÇÃO EXTRA: saudações ao carregar
+        // ============================================================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const msg = document.getElementById('mensagemAgendamento');
+                msg.textContent = '🐾 Bem-vindo ao PetShop Alegria! Escolha um plano e agende já! 🐾';
+                msg.style.background = '#ffe0b2';
+                msg.style.color = '#4e342e';
+                msg.classList.add('mostrar');
+                setTimeout(() => {
+                    msg.classList.remove('mostrar');
+                }, 4500);
+            }, 600);
+        });
+    </script>
+</body>
+</html>
